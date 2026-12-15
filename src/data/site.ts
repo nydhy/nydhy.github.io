@@ -7,6 +7,13 @@ export const site = {
     'Backend engineer with six years in Go and fintech, now doing an MS in Applied Machine Learning at the University of Maryland.',
   location: 'College Park, Maryland',
   now: 'Finishing my MS (May 2027), building verifiers for AI agents, and looking for backend and ML infrastructure roles.',
+  // Big numbers shown under the intro. Keep to four.
+  highlights: [
+    { value: '6+ yrs', label: 'backend engineering, mostly Go' },
+    { value: '30M+', label: 'users on the identity platform I built' },
+    { value: '8x', label: 'faster APIs, 40 ms to 5 ms' },
+    { value: '5.5M+', label: 'clients enabled for BSE derivatives' },
+  ],
   links: [
     { label: 'GitHub', href: 'https://github.com/nydhy' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ks-sreenidhi/' },

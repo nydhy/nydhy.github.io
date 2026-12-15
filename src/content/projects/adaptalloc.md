@@ -1,6 +1,6 @@
 ---
 title: AdaptAlloc
-summary: A contextual-bandit router that picks a detection model based on the hardware and input. 48% lower latency and about 35% less estimated energy than RT-DETR alone, with competitive accuracy.
+summary: "A bandit-based router that picks the right detection model per input: 48% lower latency, about 35% less energy."
 tags: [PyTorch, YOLOv8, RT-DETR, RL]
 when: Feb – May 2026
 order: 3

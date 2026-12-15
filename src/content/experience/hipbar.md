@@ -6,4 +6,4 @@ end: 2021-02
 note: E-commerce startup, later acquired by CRED
 ---
 
-- One of six backend engineers. Built backend systems and the database design for a regulated e-commerce platform, working within state excise rules and licensing.
+- One of six backend engineers. Built the backend and database design for a **regulated e-commerce platform**, working within state excise and licensing rules.

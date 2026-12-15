@@ -11,6 +11,13 @@ const fmt = (ym?: string) =>
     : 'now';
 
 const jobs = (await getCollection('experience')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+// Group roles by company, keeping newest first, so promotions read as one story.
+const companies = jobs.reduce<{ name: string; note?: string; roles: typeof jobs }[]>((acc, job) => {
+  const last = acc.at(-1);
+  if (last && last.name === job.data.company) last.roles.push(job);
+  else acc.push({ name: job.data.company, note: job.data.note, roles: [job] });
+  return acc;
+}, []);
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
 const links = site.links.filter((l) => l.href);
@@ -41,34 +48,44 @@ const resume = links.find((l) => l.label === 'Resume');
       <ul class="links">
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
+      <ul class="stats">
+        {site.highlights.map((h) => <li><b>{h.value}</b><span>{h.label}</span></li>)}
+      </ul>
       <p class="now"><b>Now</b>{site.now}</p>
     </section>
 
     <section id="work">
       <h2>Experience <small>6+ years</small></h2>
-      <ul class="rows">
-        {
-          await Promise.all(
-            jobs.map(async (job) => {
-              const { Content } = await render(job);
-              return (
-                <li>
-                  <h3>
-                    {job.data.company} <span>· {job.data.role}</span>
-                  </h3>
-                  <span class="meta">
-                    {fmt(job.data.start)} – {fmt(job.data.end)}
-                  </span>
-                  <div class="body">
-                    {job.data.note && <p class="meta">{job.data.note}</p>}
-                    <Content />
-                  </div>
-                </li>
-              );
-            }),
-          )
-        }
-      </ul>
+      {
+        await Promise.all(
+          companies.map(async (co) => (
+            <div class="company">
+              <h3>
+                {co.name}
+                {co.note && <span>{co.note}</span>}
+              </h3>
+              <ol class="roles">
+                {await Promise.all(
+                  co.roles.map(async (job) => {
+                    const { Content } = await render(job);
+                    return (
+                      <li>
+                        <p class="role">
+                          <b>{job.data.role}</b>
+                          <span class="meta">
+                            {fmt(job.data.start)} – {fmt(job.data.end)}
+                          </span>
+                        </p>
+                        <Content />
+                      </li>
+                    );
+                  }),
+                )}
+              </ol>
+            </div>
+          )),
+        )
+      }
 
       <h2>Education</h2>
       <ul class="rows">
@@ -87,19 +104,17 @@ const resume = links.find((l) => l.label === 'Resume');
 
     <section id="projects">
       <h2>Projects <small><a href="https://github.com/nydhy">GitHub</a></small></h2>
-      <ul class="rows">
+      <ul class="cards">
         {
           projects.map((p) => (
             <li>
-              <h3>
-                {p.data.link ? <a href={p.data.link}>{p.data.title}</a> : p.data.title}
-                {p.data.award && <span class="award">{p.data.award}</span>}
-              </h3>
-              <span class="meta">{p.data.when}</span>
-              <div class="body">
-                <p>{p.data.summary}</p>
-              </div>
-              {p.data.tags.length > 0 && <p class="tags">{p.data.tags.join(' · ')}</p>}
+              {p.data.award && <p class="award">{p.data.award}</p>}
+              <h3>{p.data.link ? <a href={p.data.link}>{p.data.title}</a> : p.data.title}</h3>
+              <p>{p.data.summary}</p>
+              <p class="foot">
+                <span class="chips">{p.data.tags.map((t) => <span>{t}</span>)}</span>
+                <span class="meta">{p.data.when}</span>
+              </p>
             </li>
           ))
         }
