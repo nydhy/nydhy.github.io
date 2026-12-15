@@ -6,11 +6,11 @@
 /* Colors: light value first, dark second. Change them here only. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f5efe3, #1b1713);
-  --ink: light-dark(#211c17, #ece3d4);
-  --muted: light-dark(#6d6357, #a59a8a);
-  --rule: light-dark(#e0d6c3, #3a3229);
-  --card: light-dark(#ece3d2, #26201a);
+  --bg: light-dark(#fbfbfa, #101010);
+  --ink: light-dark(#151515, #ededeb);
+  --muted: light-dark(#686866, #91918e);
+  --rule: light-dark(#e3e3e0, #292928);
+  --card: light-dark(#efefed, #1a1a1a);
   --accent: light-dark(#b14f2c, #e3895f);
 
   --serif: 'Spectral', Georgia, serif;
