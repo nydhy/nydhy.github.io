@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const fmt = (ym?: string) =>
+  ym
+    ? new Date(`${ym}-01T00:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+    : 'now';
+
+const jobs = (await getCollection('experience')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+// Group roles by company, keeping newest first, so promotions read as one story.
+const companies = jobs.reduce<{ name: string; note?: string; roles: typeof jobs }[]>((acc, job) => {
+  const last = acc.at(-1);
+  if (last && last.name === job.data.company) last.roles.push(job);
+  else acc.push({ name: job.data.company, note: job.data.note, roles: [job] });
+  return acc;
+}, []);
+const resume = site.links.find((l) => l.label === 'Resume' && l.href);
+---
+
+<Base title="Work">
+  <h1>Work</h1>
+  {resume && <p>The short version is below. <a href={resume.href}>Download my resume (PDF)</a>.</p>}
+  <ul class="stats">
+    {site.highlights.map((h) => <li><b>{h.value}</b><span>{h.label}</span></li>)}
+  </ul>
+
+  <h2>Experience <small>6+ years</small></h2>
+  {
+    await Promise.all(
+      companies.map(async (co) => (
+        <div class="company">
+          <h3>
+            {co.name}
+            {co.note && <span>{co.note}</span>}
+          </h3>
+          <ol class="roles">
+            {await Promise.all(
+              co.roles.map(async (job) => {
+                const { Content } = await render(job);
+                return (
+                  <li>
+                    <p class="role">
+                      <b>{job.data.role}</b>
+                      <span class="meta">
+                        {fmt(job.data.start)} – {fmt(job.data.end)}
+                      </span>
+                    </p>
+                    <Content />
+                  </li>
+                );
+              }),
+            )}
+          </ol>
+        </div>
+      )),
+    )
+  }
+
+  <h2>Education</h2>
+  <ul class="rows">
+    {
+      site.education.map((e) => (
+        <li>
+          <h3>
+            {e.school} <span>· {e.degree}</span>
+          </h3>
+          <span class="meta">{e.when}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

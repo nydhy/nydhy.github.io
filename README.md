@@ -9,10 +9,12 @@ My personal site. Built with [Astro](https://astro.build), deployed to GitHub Pa
 | Name, greeting, "Now" line, links, education | `src/data/site.ts` |
 | Intro paragraph | `src/data/intro.md` |
 | A job | `src/content/experience/*.md` (one file per role) |
-| A project | `src/content/projects/*.md` (one file per project) |
+| A project | `src/content/projects/*.md` (one file per project; text below the `---` gets its own page) |
 | A place | `src/content/places/*.md` + a photo in `src/assets/places/` |
 | Colors and fonts | top of `src/styles/global.css` |
-| Page layout | `src/pages/index.astro` |
+| Home page | `src/pages/index.astro` |
+| Work page (experience, education) | `src/pages/work.astro` |
+| Header, footer, page shell | `src/layouts/Base.astro` |
 
 Files whose names start with `_` are templates and are never published. Copy `src/content/places/_example.md` to start a place.
 
