@@ -1,0 +1,155 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { Content as Intro } from '../data/intro.md';
+
+const fmt = (ym?: string) =>
+  ym
+    ? new Date(`${ym}-01T00:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+    : 'now';
+
+const jobs = (await getCollection('experience')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+const links = site.links.filter((l) => l.href);
+const resume = links.find((l) => l.label === 'Resume');
+---
+
+<Base>
+  <header class="top">
+    <a class="name" href="/">{site.name.split(' ')[0]}</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      {places.length > 0 && <a href="#places">Places</a>}
+      {resume && <a href={resume.href}>Resume</a>}
+      <button class="theme" type="button" aria-label="Switch light or dark mode" title="Switch light or dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>{site.greeting}</h1>
+      <Intro />
+      <ul class="links">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <p class="now"><b>Now</b>{site.now}</p>
+    </section>
+
+    <section id="work">
+      <h2>Experience <small>6+ years</small></h2>
+      <ul class="rows">
+        {
+          await Promise.all(
+            jobs.map(async (job) => {
+              const { Content } = await render(job);
+              return (
+                <li>
+                  <h3>
+                    {job.data.company} <span>· {job.data.role}</span>
+                  </h3>
+                  <span class="meta">
+                    {fmt(job.data.start)} – {fmt(job.data.end)}
+                  </span>
+                  <div class="body">
+                    {job.data.note && <p class="meta">{job.data.note}</p>}
+                    <Content />
+                  </div>
+                </li>
+              );
+            }),
+          )
+        }
+      </ul>
+
+      <h2>Education</h2>
+      <ul class="rows">
+        {
+          site.education.map((e) => (
+            <li>
+              <h3>
+                {e.school} <span>· {e.degree}</span>
+              </h3>
+              <span class="meta">{e.when}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects <small><a href="https://github.com/nydhy">GitHub</a></small></h2>
+      <ul class="rows">
+        {
+          projects.map((p) => (
+            <li>
+              <h3>
+                {p.data.link ? <a href={p.data.link}>{p.data.title}</a> : p.data.title}
+                {p.data.award && <span class="award">{p.data.award}</span>}
+              </h3>
+              <span class="meta">{p.data.when}</span>
+              <div class="body">
+                <p>{p.data.summary}</p>
+              </div>
+              {p.data.tags.length > 0 && <p class="tags">{p.data.tags.join(' · ')}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      places.length > 0 && (
+        <section id="places">
+          <h2>Places</h2>
+          <div class="places">
+            {await Promise.all(
+              places.map(async (p) => {
+                const { Content } = await render(p);
+                return (
+                  <figure>
+                    <Image src={p.data.photo} alt={p.data.alt} width={480} />
+                    <figcaption>
+                      <b>
+                        {p.data.title}
+                        <span>{p.data.where}</span>
+                      </b>
+                      <Content />
+                    </figcaption>
+                  </figure>
+                );
+              }),
+            )}
+          </div>
+        </section>
+      )
+    }
+  </main>
+
+  <footer>
+    <span>{site.location}</span>
+    <span>Built with Astro, hosted on GitHub Pages</span>
+  </footer>
+
+  <script>
+    // Light/dark toggle. Without a saved choice the site follows the system setting.
+    const root = document.documentElement;
+    document.querySelector('.theme')?.addEventListener('click', () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', root.dataset.theme);
+      } catch {}
+    });
+  </script>
+</Base>
