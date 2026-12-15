@@ -1,5 +1,4 @@
 @import '@fontsource/spectral/latin-500.css';
-@import '@fontsource/spectral/latin-500-italic.css';
 @import '@fontsource/karla/latin-400.css';
 @import '@fontsource/karla/latin-500.css';
 @import '@fontsource/karla/latin-600.css';
@@ -77,11 +76,6 @@ p { margin: 0 0 14px; }
 }
 .rows h3 span { font-weight: 400; color: var(--muted); }
 .meta { font-size: 15px; color: var(--muted); white-space: nowrap; }
-.rows .body { grid-column: 1 / -1; font-size: 16.5px; }
-.rows .body ul { margin: 6px 0 0; padding-left: 18px; }
-.rows .body li { margin: 4px 0; }
-.rows .body p { margin: 4px 0 0; }
-.tags { grid-column: 1 / -1; font-size: 14px; color: var(--muted); margin-top: 4px; }
 
 /* Key numbers */
 .stats {
@@ -126,7 +120,7 @@ p { margin: 0 0 14px; }
 .places figure { margin: 0; }
 .places img { border-radius: 6px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; background: var(--card); }
 .places figcaption { margin-top: 8px; font-size: 15.5px; line-height: 1.5; }
-.places figcaption b { display: block; }
+.places figcaption b { display: block; font-weight: 600; }
 .places figcaption b span { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 14px; }
 .places figcaption p { margin: 0; }
 
