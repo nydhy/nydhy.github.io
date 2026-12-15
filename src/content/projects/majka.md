@@ -6,3 +6,11 @@ when: Technica 2025, UMD
 award: Best Startup Track winner
 order: 5
 ---
+
+## What it does
+
+An AI-powered postpartum recovery platform. It builds personalized rehabilitation plans and uses real-time pose estimation to guide exercises. Won the Best Startup Track at Technica 2025 at UMD.
+
+## The design choice that mattered
+
+The LLM suggests the plan, but **deterministic safety guardrails override it** whenever symptoms look high-risk.

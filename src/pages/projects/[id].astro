@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+// A project gets its own page only when its Markdown file has text below the front matter.
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.filter((p) => p.body?.trim()).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+
+<Base title={p.data.title}>
+  <article class="project">
+    <p class="meta"><a href="/#projects">Projects</a> · {p.data.when}</p>
+    {p.data.award && <p class="award">{p.data.award}</p>}
+    <h1>{p.data.title}</h1>
+    <p class="lede">{p.data.summary}</p>
+    <p class="chips">{p.data.tags.map((t) => <span>{t}</span>)}</p>
+    <Content />
+    {p.data.link && <p><a href={p.data.link}>Code and demo</a></p>}
+  </article>
+</Base>
