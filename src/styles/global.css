@@ -118,7 +118,11 @@ p { margin: 0 0 14px; }
 /* Places */
 .places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 24px 18px; }
 .places figure { margin: 0; }
-.places img { border-radius: 6px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; background: var(--card); }
+.places img { border-radius: 6px; aspect-ratio: 3 / 4; object-fit: cover; width: 100%; background: var(--card); }
+.places .shots { display: grid; gap: 6px; }
+/* A place with several photos spans the full row and shows them side by side. */
+.places .many { grid-column: 1 / -1; }
+.places .many .shots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
 .places figcaption { margin-top: 8px; font-size: 15.5px; line-height: 1.5; }
 .places figcaption b { display: block; font-weight: 600; }
 .places figcaption b span { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 14px; }

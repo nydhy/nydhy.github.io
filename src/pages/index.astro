@@ -130,8 +130,10 @@ const resume = links.find((l) => l.label === 'Resume');
               places.map(async (p) => {
                 const { Content } = await render(p);
                 return (
-                  <figure>
-                    <Image src={p.data.photo} alt={p.data.alt} width={480} />
+                  <figure class={p.data.photos.length > 1 ? 'many' : undefined}>
+                    <div class="shots">
+                      {p.data.photos.map((ph) => <Image src={ph.src} alt={ph.alt} width={640} />)}
+                    </div>
                     <figcaption>
                       <b>
                         {p.data.title}

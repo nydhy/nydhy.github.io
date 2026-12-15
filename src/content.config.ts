@@ -38,8 +38,8 @@ const places = defineCollection({
     z.object({
       title: z.string(),
       where: z.string(), // e.g. "Japan, 2024"
-      photo: image(),
-      alt: z.string(),
+      // One or more photos. The first is the cover.
+      photos: z.array(z.object({ src: image(), alt: z.string() })).min(1),
       order: z.number(),
     }),
 });
