@@ -116,14 +116,18 @@ p { margin: 0 0 14px; }
 .chips span { font-size: 13px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--rule); color: var(--muted); }
 .cards .meta { font-size: 13.5px; }
 
-/* Places */
-.places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 24px 18px; }
-.places figure { margin: 0; }
-.places img { border-radius: 6px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; background: var(--card); }
-.places figcaption { margin-top: 8px; font-size: 15.5px; line-height: 1.5; }
-.places figcaption b { display: block; font-weight: 600; }
-.places figcaption b span { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 14px; }
-.places figcaption p { margin: 0; }
+/* AFK */
+.sub { margin: -6px 0 28px; color: var(--muted); }
+.afk { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 24px 18px; }
+.afk a { display: flex; flex-direction: column; gap: 2px; color: inherit; text-decoration: none; }
+.afk img { border-radius: 6px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; height: auto; margin-bottom: 6px; }
+.afk b { font-weight: 600; }
+.afk a:hover b { color: var(--accent); }
+.afk .meta { white-space: normal; font-size: 14px; }
+
+/* Album pages */
+.album .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 24px; }
+.album img { border-radius: 6px; width: 100%; height: auto; }
 
 footer {
   margin-top: 80px; padding-top: 18px; padding-bottom: 40px; border-top: 1px solid var(--rule);

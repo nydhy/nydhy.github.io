@@ -32,16 +32,16 @@ const projects = defineCollection({
   }),
 });
 
-const places = defineCollection({
-  loader: md('places'),
+// AFK: notes and photo albums. Photos are optional; a post with photos is an album.
+const afk = defineCollection({
+  loader: md('afk'),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      where: z.string(), // e.g. "Japan, 2024"
-      photo: image(),
-      alt: z.string(),
-      order: z.number(),
+      date: z.coerce.date(), // YYYY-MM-DD, newest shows first
+      where: z.string().optional(),
+      photos: z.array(z.object({ src: image(), alt: z.string() })).default([]), // the first is the cover
     }),
 });
 
-export const collections = { experience, projects, places };
+export const collections = { experience, projects, afk };

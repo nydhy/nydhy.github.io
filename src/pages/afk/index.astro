@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('afk')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title="AFK">
+  <h1>AFK</h1>
+  <p class="sub">Away from the keyboard: photos, trips and stray thoughts.</p>
+  <ul class="afk">
+    {
+      posts.map((p) => (
+        <li>
+          <a href={`/afk/${p.id}`}>
+            {p.data.photos[0] && <Image src={p.data.photos[0].src} alt={p.data.photos[0].alt} width={240} />}
+            <b>{p.data.title}</b>
+            <span class="meta">
+              {[p.data.where, fmt(p.data.date), p.data.photos.length > 0 && `${p.data.photos.length} photos`].filter(Boolean).join(' · ')}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
