@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('afk');
+  return posts.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const when = p.data.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title={p.data.title}>
+  <article class="album">
+    <p class="meta"><a href="/afk">AFK</a> · {[p.data.where, when].filter(Boolean).join(', ')}</p>
+    <h1>{p.data.title}</h1>
+    <Content />
+    {
+      p.data.photos.length > 0 && (
+        <div class="photos">
+          {p.data.photos.map((ph) => <Image src={ph.src} alt={ph.alt} width={760} />)}
+        </div>
+      )
+    }
+  </article>
+</Base>
