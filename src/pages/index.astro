@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import SiteVeil from '../components/DitherVeil/SiteVeil.jsx';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { Content as Intro } from '../data/intro.md';
@@ -47,9 +48,14 @@ const links = site.links.filter((l) => l.href);
           {await Promise.all(
             places.map(async (p) => {
               const { Content } = await render(p);
+              // The photo is shown as dots in the site colours, with true colour under the cursor.
+              const svg = p.data.photo.format === 'svg';
+              const veil = await getImage({ src: p.data.photo, width: 960, format: svg ? 'svg' : 'webp' });
               return (
                 <figure>
-                  <Image src={p.data.photo} alt={p.data.alt} width={480} />
+                  <SiteVeil client:visible src={veil.src} label={p.data.alt} fit="cover" revealRadius={80} className="place-photo">
+                    <Image src={p.data.photo} alt={p.data.alt} width={480} />
+                  </SiteVeil>
                   <figcaption>
                     <b>
                       {p.data.title}
